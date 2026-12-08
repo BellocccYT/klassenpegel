@@ -233,6 +233,8 @@
     name: "Fokus",
     tagline: "Ein ruhiger Ort zum Durchatmen.",
     itemNoun: "Lichter",
+    itemNounSingular: "Licht",
+    nextLabel: "Nächstes Licht",
     items: 9,
     minItems: 3,
     maxItems: 18,

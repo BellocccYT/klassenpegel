@@ -721,6 +721,8 @@
     name: "Ozean",
     tagline: "Ein Hai kommt, wenn es zu laut wird.",
     itemNoun: "Fische",
+    itemNounSingular: "Fisch",
+    nextLabel: "Nächster Fisch",
     items: 9,
     minItems: 3,
     maxItems: 30,

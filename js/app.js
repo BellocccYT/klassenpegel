@@ -62,6 +62,11 @@
     sharkAppetite: 1,
     intervalMode: "auto",
     intervalValue: 0,
+    sfxVolume: 80,
+    sfxPack: "soft",
+    warnSound: true,
+    countdownSound: true,
+    noiseDelay: 0.3,
     protect: true,
     sound: true,
     reduceMotion: false,
@@ -205,6 +210,11 @@
           sharkAppetite: app.sharkAppetite,
           intervalMode: app.intervalMode,
           intervalValue: app.intervalValue,
+          sfxVolume: app.sfxVolume,
+          sfxPack: app.sfxPack,
+          warnSound: app.warnSound,
+          countdownSound: app.countdownSound,
+          noiseDelay: app.noiseDelay,
           protect: app.protect,
           sound: app.sound,
           reduceMotion: app.reduceMotion,
@@ -228,6 +238,8 @@
     renderStats();
     refs.year.textContent = String(new Date().getFullYear());
     sound.setEnabled(app.sound);
+    sound.setVolume(app.sfxVolume / 100);
+    sound.setPack(app.sfxPack);
     registerServiceWorker();
     refreshMicDevices(false);
 
@@ -281,6 +293,11 @@
     app.sharkAppetite = clamp(Math.round(Number(s.sharkAppetite) || 1), 1, 5);
     app.intervalMode = s.intervalMode === "manual" ? "manual" : "auto";
     app.intervalValue = isFinite(Number(s.intervalValue)) ? clamp(Math.round(Number(s.intervalValue)), 10, 900) : 0;
+    app.sfxVolume = isFinite(Number(s.sfxVolume)) ? clamp(Math.round(Number(s.sfxVolume)), 0, 100) : 80;
+    app.sfxPack = s.sfxPack === "retro" || s.sfxPack === "clear" ? s.sfxPack : "soft";
+    app.warnSound = s.warnSound !== false;
+    app.countdownSound = s.countdownSound !== false;
+    app.noiseDelay = isFinite(Number(s.noiseDelay)) ? clamp(Number(s.noiseDelay), 0.2, 2) : 0.3;
     app.protect = s.protect !== false;
     app.sound = s.sound !== false;
     app.reduceMotion = !!s.reduceMotion;
@@ -312,6 +329,12 @@
       app.intervalMode = "manual";
       app.intervalValue = clamp(urlInterval, 10, 900);
     }
+    const urlSfx = params.get("sfx");
+    if (urlSfx === "soft" || urlSfx === "clear" || urlSfx === "retro") app.sfxPack = urlSfx;
+    const urlVolume = parseInt(params.get("volume"), 10);
+    if (isFinite(urlVolume)) app.sfxVolume = clamp(urlVolume, 0, 100);
+    const urlTolerance = parseFloat(params.get("tolerance"));
+    if (isFinite(urlTolerance)) app.noiseDelay = clamp(urlTolerance, 0.2, 2);
   }
 
   function cacheRefs() {
@@ -399,6 +422,11 @@
       progressTicks: $("#progressTicks"),
       progressText: $("#progressText"),
       quietText: $("#quietText"),
+      nextGoalPill: $("#nextGoalPill"),
+      nextGoalLabel: $("#nextGoalLabel"),
+      nextGoalTime: $("#nextGoalTime"),
+      nextGoalState: $("#nextGoalState"),
+      nextGoalFill: $("#nextGoalFill"),
       statusChip: $("#statusChip"),
       statusText: $("#statusText"),
       sessionControls: $("#sessionControls"),
@@ -446,6 +474,23 @@
       liveMeterFill: $("#liveMeterFill"),
       liveMeterMark: $("#liveMeterMark"),
       soundToggle: $("#soundToggle"),
+      setupSoundToggle: $("#setupSoundToggle"),
+      setupSfxPack: $("#setupSfxPack"),
+      setupSfxVolume: $("#setupSfxVolume"),
+      setupSfxVolumeValue: $("#setupSfxVolumeValue"),
+      setupSfxTest: $("#setupSfxTest"),
+      setupWarnSound: $("#setupWarnSound"),
+      setupCountdownSound: $("#setupCountdownSound"),
+      setupNoiseDelay: $("#setupNoiseDelay"),
+      setupNoiseDelayValue: $("#setupNoiseDelayValue"),
+      drawerSfxPack: $("#drawerSfxPack"),
+      drawerSfxVolume: $("#drawerSfxVolume"),
+      drawerSfxVolumeValue: $("#drawerSfxVolumeValue"),
+      drawerSfxTest: $("#drawerSfxTest"),
+      drawerWarnSound: $("#drawerWarnSound"),
+      drawerCountdownSound: $("#drawerCountdownSound"),
+      drawerNoiseDelay: $("#drawerNoiseDelay"),
+      drawerNoiseDelayValue: $("#drawerNoiseDelayValue"),
       protectToggleDrawer: $("#protectToggleDrawer"),
       reduceMotionToggle: $("#reduceMotionToggle"),
       drawerTheme: $("#drawerTheme"),
@@ -541,6 +586,7 @@
     syncMicUI();
     syncRoundUI();
     syncToggleUI();
+    syncAudioSettings();
     syncSetupSummary();
     updateSoundIcon();
     updateFullscreenIcon();
@@ -914,6 +960,58 @@
     refs.reduceMotionToggle.checked = app.reduceMotion;
   }
 
+  function syncAudioSettings() {
+    refs.setupSoundToggle.checked = app.sound;
+    refs.soundToggle.checked = app.sound;
+    refs.setupSfxPack.value = app.sfxPack;
+    refs.drawerSfxPack.value = app.sfxPack;
+    refs.setupSfxVolume.value = String(app.sfxVolume);
+    refs.drawerSfxVolume.value = String(app.sfxVolume);
+    refs.setupSfxVolumeValue.textContent = app.sfxVolume + " %";
+    refs.drawerSfxVolumeValue.textContent = app.sfxVolume + " %";
+    refs.setupWarnSound.checked = app.warnSound;
+    refs.drawerWarnSound.checked = app.warnSound;
+    refs.setupCountdownSound.checked = app.countdownSound;
+    refs.drawerCountdownSound.checked = app.countdownSound;
+    refs.setupNoiseDelay.value = String(app.noiseDelay);
+    refs.drawerNoiseDelay.value = String(app.noiseDelay);
+    refs.setupNoiseDelayValue.textContent = app.noiseDelay.toFixed(1).replace(".", ",") + " s";
+    refs.drawerNoiseDelayValue.textContent = app.noiseDelay.toFixed(1).replace(".", ",") + " s";
+  }
+
+  function setSfxVolume(value) {
+    app.sfxVolume = clamp(Math.round(Number(value) || 0), 0, 100);
+    sound.setVolume(app.sfxVolume / 100);
+    saveSettings();
+    syncAudioSettings();
+  }
+
+  function setSfxPack(pack) {
+    app.sfxPack = pack === "retro" || pack === "clear" ? pack : "soft";
+    sound.setPack(app.sfxPack);
+    saveSettings();
+    syncAudioSettings();
+    if (app.sound) sound.test();
+  }
+
+  function setWarnSound(enabled) {
+    app.warnSound = !!enabled;
+    saveSettings();
+    syncAudioSettings();
+  }
+
+  function setCountdownSound(enabled) {
+    app.countdownSound = !!enabled;
+    saveSettings();
+    syncAudioSettings();
+  }
+
+  function setNoiseDelay(value) {
+    app.noiseDelay = clamp(Number(value) || 0.3, 0.2, 2);
+    saveSettings();
+    syncAudioSettings();
+  }
+
   function syncSetupSummary() {
     const t = theme();
     refs.setupSummary.textContent =
@@ -1148,6 +1246,47 @@
     refs.soundToggle.addEventListener("change", () => {
       setSound(refs.soundToggle.checked);
     });
+    refs.setupSoundToggle.addEventListener("change", () => {
+      setSound(refs.setupSoundToggle.checked);
+    });
+    refs.setupSfxPack.addEventListener("change", () => {
+      setSfxPack(refs.setupSfxPack.value);
+    });
+    refs.drawerSfxPack.addEventListener("change", () => {
+      setSfxPack(refs.drawerSfxPack.value);
+    });
+    refs.setupSfxVolume.addEventListener("input", () => {
+      setSfxVolume(Number(refs.setupSfxVolume.value));
+    });
+    refs.drawerSfxVolume.addEventListener("input", () => {
+      setSfxVolume(Number(refs.drawerSfxVolume.value));
+    });
+    refs.setupSfxTest.addEventListener("click", () => {
+      if (!app.sound) setSound(true);
+      sound.test();
+    });
+    refs.drawerSfxTest.addEventListener("click", () => {
+      if (!app.sound) setSound(true);
+      sound.test();
+    });
+    refs.setupWarnSound.addEventListener("change", () => {
+      setWarnSound(refs.setupWarnSound.checked);
+    });
+    refs.drawerWarnSound.addEventListener("change", () => {
+      setWarnSound(refs.drawerWarnSound.checked);
+    });
+    refs.setupCountdownSound.addEventListener("change", () => {
+      setCountdownSound(refs.setupCountdownSound.checked);
+    });
+    refs.drawerCountdownSound.addEventListener("change", () => {
+      setCountdownSound(refs.drawerCountdownSound.checked);
+    });
+    refs.setupNoiseDelay.addEventListener("input", () => {
+      setNoiseDelay(Number(refs.setupNoiseDelay.value));
+    });
+    refs.drawerNoiseDelay.addEventListener("input", () => {
+      setNoiseDelay(Number(refs.drawerNoiseDelay.value));
+    });
     refs.reduceMotionToggle.addEventListener("change", () => {
       app.reduceMotion = refs.reduceMotionToggle.checked;
       saveSettings();
@@ -1327,8 +1466,11 @@
   function setSound(enabled) {
     app.sound = !!enabled;
     sound.setEnabled(app.sound);
+    sound.setVolume(app.sfxVolume / 100);
+    sound.setPack(app.sfxPack);
     saveSettings();
     syncToggleUI();
+    syncAudioSettings();
     updateSoundIcon();
     if (app.sound) sound.tone(660, 0, 0.18, "sine", 0.035);
   }
@@ -1457,6 +1599,7 @@
     refs.rewardStatus.textContent = data.rewardUnlocked ? "Freigeschaltet" : "Noch gesperrt";
     refs.rewardTicket.classList.toggle("is-locked", !data.rewardUnlocked);
     refs.summaryMessage.textContent = data.message;
+    if (app.sound && data.rewardUnlocked) sound.reward();
     openModal("summary");
   }
 
@@ -1483,6 +1626,7 @@
     syncSensitivityUI();
     syncMicUI();
     syncRoundUI();
+    syncAudioSettings();
     refreshMicDevices(false);
     updateDrawerMeter();
     setTimeout(() => refs.sensRange.focus({ preventScroll: true }), 120);
@@ -1574,6 +1718,7 @@
       threshold: demo ? demoThreshold(app.sensValue) : 0.55,
       startedAt: Date.now(),
       lastTs: 0,
+      lastTickSec: 0,
       raf: 0,
       scene: null,
       summary: null,
@@ -1609,6 +1754,11 @@
     refs.progressText.textContent = "0 von " + itemTotal + " " + dative(t);
     refs.quietText.textContent = "Noch keine ruhige Zeit";
     buildProgressTicks(itemTotal);
+    refs.nextGoalLabel.textContent = (t.nextLabel || "Nächstes " + (t.itemNounSingular || "Ziel")) + " in";
+    refs.nextGoalTime.textContent = KP.formatClock(interval);
+    refs.nextGoalFill.style.width = "0%";
+    refs.nextGoalState.textContent = "";
+    refs.nextGoalPill.classList.remove("is-waiting", "is-done");
     refs.noiseFill.style.clipPath = "inset(0 78% 0 0)";
     refs.noiseThreshold.style.left = session.threshold * 100 + "%";
     refs.noiseLabel.textContent = "Ruhig";
@@ -1783,6 +1933,7 @@
         session.events += 1;
         session.loudStart = session.elapsed;
         setStatus("Zu laut – bitte etwas leiser.", "loud", 60000);
+        if (app.warnSound && app.sound) sound.warn();
       }
     }
   }
@@ -1825,7 +1976,7 @@
     if (session.quiet) {
       if (level > threshold + 0.018) {
         session.loudTimer += dt;
-        if (session.loudTimer >= 0.3) setQuiet(false);
+        if (session.loudTimer >= app.noiseDelay) setQuiet(false);
       } else {
         session.loudTimer = Math.max(0, session.loudTimer - dt * 2.2);
       }
@@ -1847,6 +1998,16 @@
     if (!session || session.phase !== "running") return;
     session.elapsed += dt;
     session.remaining = Math.max(0, session.duration - session.elapsed);
+
+    if (app.countdownSound && session.remaining > 0 && session.remaining <= 10) {
+      const sec = Math.ceil(session.remaining);
+      if (session.lastTickSec !== sec) {
+        session.lastTickSec = sec;
+        if (app.sound) sound.tick();
+      }
+    } else if (session.remaining > 10) {
+      session.lastTickSec = 0;
+    }
 
     if (session.quiet) {
       session.quietTime += dt;
@@ -1999,9 +2160,28 @@
       refs.noiseValue.textContent = String(Math.round(constrain * 100));
       const pct = Math.round(session.progress * 1000) / 10;
       refs.progressFill.style.width = pct + "%";
-      refs.progressText.textContent = session.items + " von " + session.itemTotal + " " + dative(theme());
+      const t = theme();
+      refs.progressText.textContent = session.items + " von " + session.itemTotal + " " + dative(t);
       const ratio = session.elapsed > 0 ? Math.round((session.quietTime / Math.max(1, session.quietTime + session.loudTime)) * 100) : 100;
       refs.quietText.textContent = session.elapsed > 0.5 ? ratio + " % ruhig" : "Noch keine ruhige Zeit";
+      const done = session.items >= session.itemTotal || session.progress >= 0.9999;
+      refs.nextGoalPill.classList.toggle("is-done", done);
+      if (done) {
+        refs.nextGoalLabel.textContent = "Alle " + t.itemNoun + " sind da";
+        refs.nextGoalTime.textContent = "✓";
+        refs.nextGoalFill.style.width = "100%";
+        refs.nextGoalState.textContent = "";
+        refs.nextGoalPill.classList.remove("is-waiting");
+      } else {
+        const nextIn = Math.max(0, (session.items + 1) * session.interval - session.progressBase);
+        const frac = session.interval > 0 ? KP.clamp(1 - nextIn / session.interval) : 0;
+        refs.nextGoalLabel.textContent = (t.nextLabel || "Nächstes " + (t.itemNounSingular || "Ziel")) + " in";
+        refs.nextGoalTime.textContent = KP.formatClock(nextIn);
+        refs.nextGoalFill.style.width = Math.round(frac * 1000) / 10 + "%";
+        const waiting = !session.quiet || session.phase === "paused";
+        refs.nextGoalPill.classList.toggle("is-waiting", waiting);
+        refs.nextGoalState.textContent = session.phase === "paused" ? "Pause" : !session.quiet ? "wartet" : "";
+      }
       if (session.demo) updateDemoReadout();
     }
   }

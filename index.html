@@ -313,6 +313,40 @@
             <button class="mini-btn" id="intervalAuto" type="button">Auto</button>
           </div>
         </div>
+
+        <div class="extra-settings">
+          <div class="extra-setting-group">
+            <span class="control-label"><svg><use href="#i-volume"/></svg> Sound &amp; SFX</span>
+            <div class="setting-line">
+              <label class="switch-row compact-row">
+                <input type="checkbox" id="setupSoundToggle" checked />
+                <span class="switch" aria-hidden="true"></span>
+                <span class="switch-text"><strong>SFX an</strong></span>
+              </label>
+              <select id="setupSfxPack" class="mic-select small-select" aria-label="SFX-Stil">
+                <option value="soft">Sanft</option>
+                <option value="clear">Klar</option>
+                <option value="retro">Retro</option>
+              </select>
+              <input class="range" type="range" id="setupSfxVolume" min="0" max="100" step="1" value="80" aria-label="SFX-Lautstärke" />
+              <strong class="setting-value" id="setupSfxVolumeValue">80 %</strong>
+              <button class="mini-btn" id="setupSfxTest" type="button">Test</button>
+            </div>
+            <div class="setting-toggles">
+              <label><input type="checkbox" id="setupWarnSound" /> Warn-Ton bei Lärm</label>
+              <label><input type="checkbox" id="setupCountdownSound" checked /> Countdown-Ticks</label>
+            </div>
+          </div>
+          <div class="extra-setting-group">
+            <span class="control-label"><svg><use href="#i-timer"/></svg> Reaktion</span>
+            <div class="setting-line">
+              <span class="setting-inline-label">Lärm-Toleranz</span>
+              <input class="range" type="range" id="setupNoiseDelay" min="0.2" max="2" step="0.1" value="0.3" aria-label="Lärm-Toleranz in Sekunden" />
+              <strong class="setting-value" id="setupNoiseDelayValue">0,3 s</strong>
+            </div>
+            <p class="control-hint">So lange darf es laut sein, bevor die Szene pausiert.</p>
+          </div>
+        </div>
       </div>
       <p class="theme-extra-note" id="themeExtraNote" hidden></p>
     </section>
@@ -486,6 +520,13 @@
           <span class="dot-sep"></span>
           <span id="quietText">Noch keine ruhige Zeit</span>
         </div>
+        <div class="next-goal" id="nextGoalPill">
+          <svg><use href="#i-timer"/></svg>
+          <span class="next-goal-label"><span id="nextGoalLabel">Nächster Fisch in</span></span>
+          <strong id="nextGoalTime">2:36</strong>
+          <span class="next-goal-state" id="nextGoalState"></span>
+          <div class="next-goal-bar" aria-hidden="true"><div id="nextGoalFill"></div></div>
+        </div>
       </div>
       <div class="status-chip" id="statusChip" role="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">Alles ruhig – weiter so!</span></div>
     </div>
@@ -593,6 +634,14 @@
         <details class="faq">
           <summary>Was passiert, wenn die Szene länger dauert als die Stunde?</summary>
           <p>Unter der Zeit-Einstellung steht immer die Gesamtdauer und ob sie in die Stunde passt. Ist sie zu lang, kannst du die Zeit pro Ziel verkürzen, die Anzahl der Ziele reduzieren oder die Unterrichtsdauer erhöhen.</p>
+        </details>
+        <details class="faq">
+          <summary>Was bedeutet „Nächster Fisch in …“?</summary>
+          <p>Der Countdown im HUD zeigt, wie viele Sekunden ruhige Zeit noch fehlen, bis das nächste Ziel erscheint. Bei Lärm oder Pause steht die Zeit still. Der kleine Balken daneben füllt sich bis zum nächsten Fisch.</p>
+        </details>
+        <details class="faq">
+          <summary>Welche Töne und SFX gibt es?</summary>
+          <p>Es gibt drei Klang-Stile: Sanft, Klar und Retro. Dazu kommen Unlock-Töne für jedes Ziel, ein Hai-Motiv, ein optionaler Warn-Ton bei Lärm, Countdown-Ticks in den letzten zehn Sekunden und eine Belohnungs-Fanfare. Lautstärke und einzelne Töne lassen sich im Bereich „Sound &amp; SFX“ anpassen.</p>
         </details>
         <details class="faq">
           <summary>Was passiert im Ozean, wenn es zu laut wird?</summary>
@@ -756,12 +805,38 @@
       </div>
 
       <div class="drawer-section">
-        <div class="drawer-label"><strong>Feedback</strong></div>
+        <div class="drawer-label"><strong>Feedback &amp; SFX</strong></div>
         <label class="switch-row">
           <input type="checkbox" id="soundToggle" checked />
           <span class="switch" aria-hidden="true"></span>
-          <span class="switch-text"><strong>Sanfte Töne</strong><small>Ein kurzer Klang bei jedem neuen Ziel.</small></span>
+          <span class="switch-text"><strong>SFX an</strong><small>Unlock-, Hai-, Countdown- und Belohnungstöne.</small></span>
         </label>
+        <div class="drawer-sfx-controls">
+          <div class="drawer-round-row">
+            <span>Klang-Stil</span>
+            <select id="drawerSfxPack" class="mic-select small-select" aria-label="SFX-Stil">
+              <option value="soft">Sanft</option>
+              <option value="clear">Klar</option>
+              <option value="retro">Retro</option>
+            </select>
+          </div>
+          <div class="drawer-round-row">
+            <span>Lautstärke</span>
+            <strong id="drawerSfxVolumeValue">80 %</strong>
+          </div>
+          <input class="range" type="range" id="drawerSfxVolume" min="0" max="100" step="1" value="80" aria-label="SFX-Lautstärke" />
+          <button class="mini-btn full" id="drawerSfxTest" type="button">SFX testen</button>
+          <div class="setting-toggles drawer-toggles">
+            <label><input type="checkbox" id="drawerWarnSound" /> Warn-Ton bei Lärm</label>
+            <label><input type="checkbox" id="drawerCountdownSound" checked /> Countdown-Ticks</label>
+          </div>
+          <div class="drawer-round-row">
+            <span>Lärm-Toleranz</span>
+            <strong id="drawerNoiseDelayValue">0,3 s</strong>
+          </div>
+          <input class="range" type="range" id="drawerNoiseDelay" min="0.2" max="2" step="0.1" value="0.3" aria-label="Lärm-Toleranz in Sekunden" />
+          <p class="drawer-hint">So lange darf es laut sein, bevor die Szene pausiert.</p>
+        </div>
         <label class="switch-row">
           <input type="checkbox" id="protectToggleDrawer" checked />
           <span class="switch" aria-hidden="true"></span>

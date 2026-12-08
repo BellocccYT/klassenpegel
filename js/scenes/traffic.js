@@ -479,6 +479,8 @@
     name: "Ampel",
     tagline: "Grüne Welle für eine ruhige Klasse.",
     itemNoun: "Autos",
+    itemNounSingular: "Auto",
+    nextLabel: "Nächstes Auto",
     items: 9,
     minItems: 3,
     maxItems: 18,

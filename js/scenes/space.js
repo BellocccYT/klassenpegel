@@ -573,6 +573,8 @@
     name: "Weltraum",
     tagline: "Eine Reise zu neun fremden Welten.",
     itemNoun: "Planeten",
+    itemNounSingular: "Planet",
+    nextLabel: "Nächster Planet",
     items: 9,
     minItems: 3,
     maxItems: 9,

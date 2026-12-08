@@ -1031,6 +1031,8 @@
     name: "Dschungel",
     tagline: "Eine Welt, die nur in der Stille wächst.",
     itemNoun: "Tiere",
+    itemNounSingular: "Tier",
+    nextLabel: "Nächstes Tier",
     items: 9,
     minItems: 3,
     maxItems: 12,

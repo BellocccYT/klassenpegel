@@ -1,5 +1,5 @@
 /* Klassenpegel – offline-first service worker */
-const CACHE = "klassenpegel-v14";
+const CACHE = "klassenpegel-v15";
 const ASSETS = [
   "./",
   "./index.html",

@@ -691,6 +691,8 @@
     name: "Safari",
     tagline: "Scheue Tiere kommen nur bei Ruhe.",
     itemNoun: "Tiere",
+    itemNounSingular: "Tier",
+    nextLabel: "Nächstes Tier",
     items: 9,
     minItems: 3,
     maxItems: 12,

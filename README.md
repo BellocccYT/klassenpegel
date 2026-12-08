@@ -60,6 +60,9 @@ Alle Szenen sind mit Canvas gezeichnet, reagieren live auf den Pegel und funktio
 - **Anzahl der Ziele:** z. B. 3–30 Fische, 3–18 Autos, 3–12 Tiere, 3–9 Planeten. Gilt pro Theme und wird gespeichert.
 - **Zeit pro Ziel:** frei einstellbar (10 Sek bis 15 Min) oder automatisch aus Dauer und Zielanzahl. Direkt darunter steht die **Gesamtdauer** der Szene und ob sie in die Stunde passt.
 - **Alles auch während der Runde änderbar:** Ziele, Zeit pro Ziel und Hai-Appetit lassen sich im Zahnrad-Menü live anpassen; Fortschritt und Anzeige rechnen sofort neu.
+- **Nächstes Ziel im Blick:** Live-Countdown bis zum nächsten Fisch/Auto/Tier inklusive Fortschrittsbalken – direkt im HUD.
+- **Sound & SFX:** drei Klang-Stile (Sanft, Klar, Retro), Lautstärke, Warn-Ton bei Lärm, Countdown-Ticks in den letzten 10 Sekunden und eine Belohnungs-Fanfare.
+- **Reaktion:** Lärm-Toleranz von 0,2 bis 2 Sekunden – wie lange es laut sein darf, bevor die Szene pausiert.
 - **Hai-Appetit:** 1–5 Fische pro Angriff – nur im Ozean-Theme.
 - **Fortschritt schützen:** Bei Lärm wird pausiert statt zurückgeworfen.
 - **Töne:** sanfte Unlock- und Abschlussklänge.
@@ -114,7 +117,7 @@ Ein Setup lässt sich per Link öffnen:
 /?theme=ocean&minutes=30&goal=12&reward=extra-break
 ```
 
-Unterstützt: `theme` (`traffic`, `jungle`, `ocean`, `space`, `safari`, `focus`), `minutes` (1–180), `goal` (Anzahl Ziele), `interval` (Sekunden pro Ziel), `shark` (1–5 Fische pro Angriff), `reward` (`work-easier`, `homework-pass`, `extra-break`, `wish-song`, `seat-free`, `custom`) und `demo=1` für den direkten Demo-Start.
+Unterstützt: `theme` (`traffic`, `jungle`, `ocean`, `space`, `safari`, `focus`), `minutes` (1–180), `goal` (Anzahl Ziele), `interval` (Sekunden pro Ziel), `shark` (1–5 Fische pro Angriff), `sfx` (`soft`, `clear`, `retro`), `volume` (0–100), `tolerance` (0,2–2 Sekunden), `reward` (`work-easier`, `homework-pass`, `extra-break`, `wish-song`, `seat-free`, `custom`) und `demo=1` für den direkten Demo-Start.
 
 ## Projektstruktur
 

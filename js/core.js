@@ -173,10 +173,33 @@
       this.ctx = null;
       this.enabled = true;
       this.master = null;
+      this.volume = 0.8;
+      this.pack = "soft";
     }
 
     setEnabled(v) {
       this.enabled = !!v;
+    }
+
+    setVolume(v) {
+      this.volume = KP.clamp(Number(v) || 0, 0, 1);
+      if (this.master && this.ctx) {
+        try {
+          this.master.gain.setTargetAtTime(0.9 * this.volume, this.ctx.currentTime, 0.05);
+        } catch (e) {
+          this.master.gain.value = 0.9 * this.volume;
+        }
+      }
+    }
+
+    setPack(pack) {
+      this.pack = pack === "retro" || pack === "clear" ? pack : "soft";
+    }
+
+    voice(base) {
+      if (this.pack === "retro") return "square";
+      if (this.pack === "clear") return base === "sine" ? "triangle" : base;
+      return base;
     }
 
     ensure() {
@@ -187,7 +210,7 @@
         try {
           this.ctx = new AC();
           this.master = this.ctx.createGain();
-          this.master.gain.value = 0.9;
+          this.master.gain.value = 0.9 * this.volume;
           this.master.connect(this.ctx.destination);
         } catch (e) {
           return null;
@@ -215,36 +238,116 @@
     }
 
     ready() {
-      this.tone(523.25, 0, 0.32, "sine", 0.045);
-      this.tone(783.99, 0.12, 0.5, "sine", 0.04);
+      if (this.pack === "retro") {
+        this.tone(392, 0, 0.14, "square", 0.04);
+        this.tone(523.25, 0.1, 0.18, "square", 0.034);
+      } else if (this.pack === "clear") {
+        this.tone(659.25, 0, 0.24, "triangle", 0.045);
+        this.tone(987.77, 0.1, 0.4, "sine", 0.034);
+      } else {
+        this.tone(523.25, 0, 0.32, "sine", 0.045);
+        this.tone(783.99, 0.12, 0.5, "sine", 0.04);
+      }
     }
 
     unlock(index = 0) {
       const scale = [523.25, 587.33, 659.25, 698.46, 783.99, 880, 987.77, 1046.5, 1174.66, 1318.51, 1396.91, 1567.98, 1760, 1975.53, 2093, 2349.32, 2637.02, 2793.83];
       const base = scale[Math.min(scale.length - 1, Math.max(0, index - 1))];
-      this.tone(base, 0, 0.36, "sine", 0.05);
-      this.tone(base * 1.5, 0.09, 0.42, "sine", 0.032);
-      this.tone(base * 2, 0.18, 0.5, "triangle", 0.016);
+      if (this.pack === "retro") {
+        this.tone(base, 0, 0.15, "square", 0.042);
+        this.tone(base * 1.5, 0.08, 0.16, "square", 0.03);
+        this.tone(base * 2, 0.16, 0.22, "square", 0.018);
+      } else if (this.pack === "clear") {
+        this.tone(base, 0, 0.3, "triangle", 0.05);
+        this.tone(base * 1.5, 0.1, 0.4, "sine", 0.03);
+      } else {
+        this.tone(base, 0, 0.36, "sine", 0.05);
+        this.tone(base * 1.5, 0.09, 0.42, "sine", 0.032);
+        this.tone(base * 2, 0.18, 0.5, "triangle", 0.016);
+      }
     }
 
     complete() {
-      const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
-      notes.forEach((f, i) => {
-        this.tone(f, i * 0.11, 0.52, "sine", 0.05);
-        this.tone(f * 2, i * 0.11 + 0.02, 0.4, "triangle", 0.012);
-      });
-      this.tone(1567.98, 0.6, 0.9, "sine", 0.028);
+      if (this.pack === "retro") {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51, 1567.98];
+        notes.forEach((f, i) => this.tone(f, i * 0.08, 0.22, "square", 0.042));
+        this.tone(261.63, 0, 0.8, "square", 0.022);
+      } else if (this.pack === "clear") {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+        notes.forEach((f, i) => {
+          this.tone(f, i * 0.1, 0.5, "triangle", 0.045);
+          this.tone(f * 2, i * 0.1 + 0.02, 0.4, "sine", 0.012);
+        });
+        this.tone(1567.98, 0.58, 0.9, "sine", 0.026);
+      } else {
+        const notes = [523.25, 659.25, 783.99, 1046.5, 1318.51];
+        notes.forEach((f, i) => {
+          this.tone(f, i * 0.11, 0.52, "sine", 0.05);
+          this.tone(f * 2, i * 0.11 + 0.02, 0.4, "triangle", 0.012);
+        });
+        this.tone(1567.98, 0.6, 0.9, "sine", 0.028);
+      }
     }
 
     backToQuiet() {
-      this.tone(659.25, 0, 0.28, "sine", 0.028);
-      this.tone(880, 0.08, 0.34, "sine", 0.022);
+      if (this.pack === "retro") {
+        this.tone(523.25, 0, 0.1, "square", 0.025);
+        this.tone(783.99, 0.08, 0.16, "square", 0.02);
+      } else {
+        this.tone(659.25, 0, 0.28, this.voice("sine"), 0.028);
+        this.tone(880, 0.08, 0.34, this.voice("sine"), 0.022);
+      }
+    }
+
+    warn() {
+      if (this.pack === "retro") {
+        this.tone(311.13, 0, 0.12, "square", 0.025);
+        this.tone(261.63, 0.14, 0.2, "square", 0.022);
+      } else {
+        this.tone(392, 0, 0.18, this.voice("triangle"), 0.03);
+        this.tone(311.13, 0.12, 0.26, this.voice("triangle"), 0.026);
+      }
+    }
+
+    pause() {
+      this.tone(523.25, 0, 0.1, this.voice("sine"), 0.02);
+      this.tone(392, 0.07, 0.16, this.voice("sine"), 0.016);
+    }
+
+    resume() {
+      this.tone(392, 0, 0.1, this.voice("sine"), 0.016);
+      this.tone(523.25, 0.07, 0.16, this.voice("sine"), 0.02);
+    }
+
+    tick() {
+      this.tone(1046.5, 0, 0.06, this.voice("sine"), 0.018);
+      if (this.pack === "retro") this.tone(1318.51, 0.045, 0.05, "square", 0.012);
+    }
+
+    reward() {
+      const notes = [659.25, 783.99, 987.77, 1318.51, 1567.98];
+      notes.forEach((f, i) => {
+        this.tone(f, i * 0.075, 0.36, this.voice("triangle"), 0.045);
+        this.tone(f * 2, i * 0.075 + 0.02, 0.26, "sine", 0.012);
+      });
+    }
+
+    test() {
+      this.tone(523.25, 0, 0.26, this.voice("sine"), 0.045);
+      this.tone(659.25, 0.1, 0.3, this.voice("sine"), 0.04);
+      this.tone(987.77, 0.2, 0.4, this.voice("triangle"), 0.03);
     }
 
     shark() {
-      this.tone(110, 0, 0.5, "triangle", 0.045);
-      this.tone(98, 0.26, 0.55, "triangle", 0.04);
-      this.tone(87, 0.52, 0.6, "triangle", 0.032);
+      if (this.pack === "retro") {
+        this.tone(130.81, 0, 0.22, "square", 0.03);
+        this.tone(110, 0.24, 0.3, "square", 0.028);
+        this.tone(98, 0.5, 0.4, "square", 0.024);
+      } else {
+        this.tone(110, 0, 0.5, "triangle", 0.045);
+        this.tone(98, 0.26, 0.55, "triangle", 0.04);
+        this.tone(87, 0.52, 0.6, "triangle", 0.032);
+      }
     }
   }
 
