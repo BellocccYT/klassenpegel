@@ -49,7 +49,7 @@
 
   const app = {
     store: null,
-    themeId: "traffic",
+    themeId: "ocean",
     minutes: 30,
     customMinutes: 20,
     customActive: false,
@@ -263,7 +263,7 @@
 
   function loadSettings() {
     const s = app.store.settings;
-    const knownTheme = s.theme && KP.themeById(s.theme) ? s.theme : "traffic";
+    const knownTheme = s.theme && KP.themeById(s.theme) ? s.theme : "ocean";
     app.themeId = knownTheme;
     app.minutes = Number(s.minutes) >= 1 && Number(s.minutes) <= 180 ? Math.round(Number(s.minutes)) : 30;
     app.customMinutes = Math.min(180, Math.max(1, app.minutes || 20));

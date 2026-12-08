@@ -10,7 +10,7 @@
 
   const DEFAULTS = () => ({
     settings: {
-      theme: "traffic",
+      theme: "ocean",
       minutes: 30,
       sensitivity: "ausgewogen",
       protect: true,
