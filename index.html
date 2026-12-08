@@ -1,0 +1,810 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Klassenpegel – Ruhe, die man sieht.</title>
+  <meta name="description" content="Der freundliche Lärmmonitor fürs Klassenzimmer: Bleibt die Klasse leise, erwacht eine animierte Szene zum Leben. Ohne Aufnahme, ohne Anmeldung, ohne Abo." />
+  <meta name="theme-color" content="#070b18" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Klassenpegel" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="i-wave" viewBox="0 0 24 24">
+        <path d="M3 12h2.2l1.6-5 2.4 11 2.4-14 2.2 12 1.7-6.5 1.5 2.5H21" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-mic" viewBox="0 0 24 24">
+        <rect x="9" y="3" width="6" height="11" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M5.5 11.5a6.5 6.5 0 0 0 13 0M12 18v3M9 21h6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24">
+        <path d="M12 3 5 6v5c0 4.6 2.9 8 7 10 4.1-2 7-5.4 7-10V6l-7-3Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m8.8 12 2.1 2.1 4.4-4.4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-timer" viewBox="0 0 24 24">
+        <circle cx="12" cy="13" r="7.2" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 9.5V13l2.4 1.6M9.5 3h5M12 3v2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-play" viewBox="0 0 24 24">
+        <path d="M8.5 5.5v13l10-6.5-10-6.5Z" fill="currentColor" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-pause" viewBox="0 0 24 24">
+        <rect x="7" y="5" width="3.4" height="14" rx="1.4" fill="currentColor"/>
+        <rect x="13.6" y="5" width="3.4" height="14" rx="1.4" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-volume" viewBox="0 0 24 24">
+        <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M15.3 9a4.3 4.3 0 0 1 0 6M17.9 6.7a7.6 7.6 0 0 1 0 10.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-volume-off" viewBox="0 0 24 24">
+        <path d="M4 9.5v5h3.2L12 18V6L7.2 9.5H4Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="m15.5 10 4.5 4.5M20 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-settings" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="3.1" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M19.2 13.6a7.8 7.8 0 0 0 .05-3.2l1.8-1.2-2-3.4-2.1.9a7.8 7.8 0 0 0-2.8-1.6L13.8 3H10l-.4 2.1a7.8 7.8 0 0 0-2.8 1.6l-2-.9-2 3.4 1.7 1.2a7.8 7.8 0 0 0 0 3.2l-1.7 1.2 2 3.4 2-.9a7.8 7.8 0 0 0 2.8 1.6l.4 2.1h3.8l.4-2.1a7.8 7.8 0 0 0 2.8-1.6l2.1.9 2-3.4-1.8-1.2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-expand" viewBox="0 0 24 24">
+        <path d="M9 4H4v5M15 4h5v5M9 20H4v-5M15 20h5v-5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-shrink" viewBox="0 0 24 24">
+        <path d="M4 9h5V4M20 9h-5V4M4 15h5v5M20 15h-5v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-close" viewBox="0 0 24 24">
+        <path d="m6 6 12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-check" viewBox="0 0 24 24">
+        <path d="m5 12.5 4.4 4.4L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13.5 6.5 19 12l-5.5 5.5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24">
+        <path d="M12 3.5c.7 4.3 2.2 5.8 6.5 6.5-4.3.7-5.8 2.2-6.5 6.5-.7-4.3-2.2-5.8-6.5-6.5 4.3-.7 5.8-2.2 6.5-6.5Z" fill="currentColor"/>
+        <path d="M18.5 15.5c.35 2.15 1.1 2.9 3.25 3.25-2.15.35-2.9 1.1-3.25 3.25-.35-2.15-1.1-2.9-3.25-3.25 2.15-.35 2.9-1.1 3.25-3.25Z" fill="currentColor" opacity=".65"/>
+      </symbol>
+      <symbol id="i-chart" viewBox="0 0 24 24">
+        <path d="M4 20V4M4 20h16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <rect x="7.5" y="12" width="2.8" height="5" rx="1" fill="currentColor"/>
+        <rect x="12" y="8.5" width="2.8" height="8.5" rx="1" fill="currentColor"/>
+        <rect x="16.5" y="5.5" width="2.8" height="11.5" rx="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-info" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.8"/>
+        <path d="M12 10.8v5.2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/>
+        <circle cx="12" cy="7.9" r="1.1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-keyboard" viewBox="0 0 24 24">
+        <rect x="3" y="6.5" width="18" height="11" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M6.5 10h.01M9.8 10h.01M13.1 10h.01M16.4 10h.01M7.5 13.3h9" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-stop" viewBox="0 0 24 24">
+        <rect x="6.5" y="6.5" width="11" height="11" rx="2.2" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-reset" viewBox="0 0 24 24">
+        <path d="M5 8.5A8 8 0 1 1 4.4 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <path d="M5 4v4.7h4.7" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-leaf" viewBox="0 0 24 24">
+        <path d="M5 19c1-7 6-12 14-14-1 8-6 13-14 14Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+        <path d="M5 19c2.5-4 5.5-7 9.5-9.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-users" viewBox="0 0 24 24">
+        <circle cx="9" cy="8.5" r="3.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M3.5 19.5c.4-3.2 2.5-5.2 5.5-5.2s5.1 2 5.5 5.2" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+        <path d="M15.5 5.6a3.2 3.2 0 0 1 0 5.9M17 14.6c2.2.4 3.4 2.2 3.6 4.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-download" viewBox="0 0 24 24">
+        <path d="M12 4v10M7.5 10.5 12 15l4.5-4.5M5 19.5h14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-gift" viewBox="0 0 24 24">
+        <rect x="4" y="9.5" width="16" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <path d="M3 9.5h18v4H3zM12 9.5V20M12 9.5c-1.6 0-5-.7-5-3a2.6 2.6 0 0 1 5-1c0-1.5.9-3 2.5-3a2.5 2.5 0 0 1 2.5 2.5c0 2.2-3.4 4.5-5 4.5Z" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="i-target" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.7"/>
+        <circle cx="12" cy="12" r="1.1" fill="currentColor"/>
+      </symbol>
+      <symbol id="i-shark" viewBox="0 0 24 24">
+        <path d="M2.5 13.5c2.8-3.1 6.2-4.6 9.8-4.6 3.1 0 5.8 1.1 7.9 2.8l1.8-2.4v6.1l-1.8-.5c-2.1 1.7-4.8 2.7-7.9 2.7-3.6 0-7-1.4-9.8-4.1Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/>
+        <path d="M8.3 9.2 10.4 5l2.4 3.4M8.7 16.2c0 1.4.4 2.5 1.1 3.2M16.1 12h.01" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <div class="ambient" aria-hidden="true"></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="topbar" id="topbar">
+    <div class="shell topbar-inner">
+      <a class="brand" href="#top" aria-label="Klassenpegel – zur Startseite">
+        <span class="brand-mark"><svg><use href="#i-wave"/></svg></span>
+        <span class="brand-name">Klassenpegel</span>
+        <span class="brand-badge">für Klassen</span>
+      </a>
+      <nav class="topnav" aria-label="Hauptnavigation">
+        <a href="#so-gehts">So funktioniert's</a>
+        <a href="#themes">Themes</a>
+        <a href="#statistik">Fortschritt</a>
+      </nav>
+      <div class="top-actions">
+        <button class="btn btn-quiet btn-sm hide-sm" type="button" data-open="info">
+          <svg><use href="#i-shield"/></svg> Datenschutz
+        </button>
+        <button class="btn btn-primary btn-sm" type="button" data-start>
+          Stunde starten <svg><use href="#i-arrow"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero shell">
+      <div class="hero-copy">
+        <div class="eyebrow"><span class="pulse-dot"></span> Lärmmonitor fürs Klassenzimmer</div>
+        <h1>Ruhe, die man<br><span class="grad">sieht.</span></h1>
+        <p class="lede">Bleibt eure Klasse leise, erwacht eine kleine Welt zum Leben – Auto für Auto, Tier für Tier. Wird es zu laut, wartet sie geduldig, bis ihr wieder ruhig seid.</p>
+        <div class="hero-actions">
+          <button class="btn btn-primary btn-xl" type="button" data-start>
+            Stunde starten <svg><use href="#i-arrow"/></svg>
+          </button>
+          <button class="btn btn-glass btn-xl" type="button" data-demo>
+            <svg><use href="#i-play"/></svg> Ohne Mikrofon testen
+          </button>
+        </div>
+        <ul class="trust">
+          <li><svg><use href="#i-shield"/></svg> Keine Aufnahme. Alles bleibt lokal.</li>
+          <li><svg><use href="#i-users"/></svg> Ohne Anmeldung &amp; Abo.</li>
+        </ul>
+      </div>
+
+      <div class="hero-visual">
+        <div class="preview-frame" id="previewFrame">
+          <div class="preview-canvas-wrap">
+            <canvas id="heroCanvas" aria-label="Animierte Vorschau des gewählten Themes"></canvas>
+            <div class="preview-shade"></div>
+            <div class="preview-live"><span class="pulse-dot"></span> Live-Vorschau</div>
+            <div class="preview-theme" id="previewTheme">Ampel</div>
+            <div class="preview-meter" aria-hidden="true">
+              <div class="meter-track"><div class="meter-fill" id="previewMeterFill"></div><span class="meter-mark" id="previewThresholdMark" style="left:58%"></span></div>
+              <span class="meter-label">Pegel</span>
+            </div>
+            <div class="preview-count"><strong id="previewCount">5</strong><span>von 9 Autos</span></div>
+          </div>
+        </div>
+        <div class="float-card float-shield">
+          <span class="float-icon"><svg><use href="#i-shield"/></svg></span>
+          <span><strong>100 % lokal</strong><small>Kein Ton verlässt das Gerät</small></span>
+        </div>
+        <div class="float-card float-timer">
+          <span class="float-icon warm"><svg><use href="#i-timer"/></svg></span>
+          <span><strong id="previewDuration">30:00</strong><small>verbleibend</small></span>
+        </div>
+      </div>
+    </section>
+
+    <section class="setup shell" id="themes">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Stunde vorbereiten</span>
+          <h2>Was soll heute wachsen?</h2>
+        </div>
+        <p class="section-note">Wähle eine Welt, eine Dauer – und schon kann es losgehen. Der Rest passiert im Klassenzimmer.</p>
+      </div>
+
+      <div class="theme-grid" id="themeGrid" role="radiogroup" aria-label="Theme auswählen"></div>
+
+      <div class="setup-bar panel">
+        <div class="setup-control">
+          <span class="control-label"><svg><use href="#i-timer"/></svg> Unterrichtsdauer</span>
+          <div class="segmented" id="durationPicker" role="group" aria-label="Unterrichtsdauer">
+            <button type="button" data-minutes="15">15</button>
+            <button type="button" data-minutes="30" class="is-active">30</button>
+            <button type="button" data-minutes="45">45</button>
+            <button type="button" data-minutes="60">60</button>
+            <button type="button" data-minutes="custom">Eigene</button>
+          </div>
+          <div class="custom-minutes" id="customMinutesWrap" hidden>
+            <input id="customMinutes" type="number" min="1" max="180" step="1" value="20" inputmode="numeric" aria-label="Eigene Dauer in Minuten"/>
+            <span>Minuten</span>
+          </div>
+        </div>
+
+        <div class="setup-control">
+          <span class="control-label"><svg><use href="#i-mic"/></svg> Empfindlichkeit <span class="label-value" id="dashSensValue">Ausgewogen</span></span>
+          <div class="segmented" id="sensitivityPicker" role="group" aria-label="Empfindlichkeit">
+            <button type="button" data-sens="sanft">Sanft</button>
+            <button type="button" data-sens="ausgewogen" class="is-active">Ausgewogen</button>
+            <button type="button" data-sens="streng">Streng</button>
+          </div>
+          <div class="mini-threshold">
+            <input class="range mini" type="range" id="dashSensRange" min="0" max="100" step="1" value="55" aria-label="Pegel-Schwelle feinjustieren" />
+            <div class="mini-meter" aria-hidden="true"><div id="dashSensFill"></div><span id="dashSensMark"></span></div>
+          </div>
+          <p class="control-hint" id="sensitivityHint">Guter Start für die meisten Klassen.</p>
+        </div>
+
+        <div class="setup-control">
+          <span class="control-label"><svg><use href="#i-shield"/></svg> Fortschritt</span>
+          <label class="switch-row">
+            <input type="checkbox" id="protectToggle" checked />
+            <span class="switch" aria-hidden="true"></span>
+            <span class="switch-text"><strong>Sanft bleiben</strong><small>Lärm pausiert, statt zurückzuwerfen.</small></span>
+          </label>
+        </div>
+
+        <div class="setup-launch">
+          <button class="btn btn-primary btn-xl" type="button" data-start>
+            Jetzt starten <svg><use href="#i-arrow"/></svg>
+          </button>
+          <span class="setup-summary" id="setupSummary">Ampel · 30 Minuten · 9 Autos</span>
+        </div>
+
+        <div class="mic-setup">
+          <span class="mic-setup-label"><svg><use href="#i-mic"/></svg> Mikrofon</span>
+          <div class="mic-row">
+            <select id="micSelect" class="mic-select" aria-label="Mikrofon auswählen">
+              <option value="">Automatisch (Standard)</option>
+            </select>
+            <button class="icon-btn mic-refresh" type="button" id="micRefresh" title="Mikrofone aktualisieren" aria-label="Mikrofone aktualisieren">
+              <svg><use href="#i-reset"/></svg>
+            </button>
+            <span class="mic-hint" id="micHint">Mikrofone werden beim Start automatisch erkannt.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="setup-extras panel" id="setupExtras">
+        <div class="extra-item">
+          <span class="control-label"><svg><use href="#i-target"/></svg> Wie viele <span id="goalNoun">Autos</span>?</span>
+          <div class="goal-row">
+            <button class="step-btn" type="button" data-goal-delta="-1" aria-label="Ein Ziel weniger">−</button>
+            <input class="range" type="range" id="goalRange" min="3" max="18" step="1" value="9" aria-label="Anzahl der Ziele" />
+            <button class="step-btn" type="button" data-goal-delta="1" aria-label="Ein Ziel mehr">+</button>
+            <strong class="goal-value" id="goalValue">9</strong>
+          </div>
+          <p class="control-hint" id="goalHint">So viele Ziele warten auf eure Klasse.</p>
+        </div>
+        <div class="extra-item extra-reward">
+          <span class="control-label"><svg><use href="#i-gift"/></svg> Belohnung am Ende</span>
+          <div class="reward-row">
+            <select id="rewardSelect" aria-label="Belohnung auswählen">
+              <option value="work-easier" selected>Arbeit wird leichter</option>
+              <option value="homework-pass">Hausaufgaben-Gutschein</option>
+              <option value="extra-break">Extra-Pause</option>
+              <option value="wish-song">Wunschlied</option>
+              <option value="seat-free">Freie Sitzplatzwahl</option>
+              <option value="custom">Eigene Belohnung …</option>
+            </select>
+            <input id="rewardCustom" type="text" maxlength="70" placeholder="Eigene Belohnung eintragen" aria-label="Eigene Belohnung" hidden />
+          </div>
+          <p class="control-hint" id="rewardHint">Wird bei ★★ oder mehr am Ende der Stunde enthüllt.</p>
+        </div>
+        <div class="extra-item extra-shark" id="sharkControls" hidden>
+          <span class="control-label"><svg><use href="#i-shark"/></svg> Hai-Appetit</span>
+          <div class="goal-row">
+            <button class="step-btn" type="button" data-shark-delta="-1" aria-label="Ein Fisch weniger">−</button>
+            <input class="range" type="range" id="sharkRange" min="1" max="5" step="1" value="1" aria-label="Fische pro Hai-Angriff" />
+            <button class="step-btn" type="button" data-shark-delta="1" aria-label="Ein Fisch mehr">+</button>
+            <strong class="goal-value" id="sharkValue">1</strong>
+          </div>
+          <p class="control-hint" id="sharkHint">So viele Fische schnappt sich der Hai pro Angriff. Mit Fortschrittsschutz tauchen sie danach wieder auf.</p>
+        </div>
+
+        <div class="round-timing">
+          <div class="round-timing-control">
+            <span class="control-label"><svg><use href="#i-timer"/></svg> Zeit pro Ziel <span class="label-value" id="intervalValue">2:36 Min</span></span>
+            <input class="range" type="range" id="intervalRange" min="10" max="900" step="1" value="156" aria-label="Zeit zwischen zwei Zielen" />
+          </div>
+          <div class="round-total">
+            <span>Gesamtdauer</span>
+            <strong id="roundTotal">23:24 Min</strong>
+            <em class="round-fit ok" id="roundFit">Passt in die Stunde</em>
+            <button class="mini-btn" id="intervalAuto" type="button">Auto</button>
+          </div>
+        </div>
+      </div>
+      <p class="theme-extra-note" id="themeExtraNote" hidden></p>
+    </section>
+
+    <section class="how shell" id="so-gehts">
+      <div class="section-head">
+        <div>
+          <span class="kicker">So funktioniert's</span>
+          <h2>Drei Schritte, keine Ablenkung.</h2>
+        </div>
+        <p class="section-note">Der Pegel wird direkt im Browser gemessen. Nichts wird gespeichert, gestreamt oder hochgeladen.</p>
+      </div>
+      <div class="how-grid">
+        <article class="how-card panel">
+          <span class="step-no">01</span>
+          <span class="how-icon mint"><svg><use href="#i-mic"/></svg></span>
+          <h3>Kurz einpegeln</h3>
+          <p>Beim Start hört Klassenpegel drei Sekunden in den Raum und lernt, wie ruhig eure Klasse normalerweise ist. Danach ist die Schwelle perfekt justiert.</p>
+          <span class="mini-note">Mikrofonzugriff nur mit eurer Erlaubnis</span>
+        </article>
+        <article class="how-card panel">
+          <span class="step-no">02</span>
+          <span class="how-icon sky"><svg><use href="#i-leaf"/></svg></span>
+          <h3>Ruhe lässt wachsen</h3>
+          <p>Solange es leise bleibt, füllt sich die Szene: Autos rollen in ihre Parklücken, Tiere kommen aus dem Dickicht, der Dschungel wird grüner. Wie viele Ziele warten, bestimmt ihr vor der Stunde.</p>
+          <span class="mini-note">Sichtbarer Fortschritt auf dem großen Bildschirm</span>
+        </article>
+        <article class="how-card panel">
+          <span class="step-no">03</span>
+          <span class="how-icon amber"><svg><use href="#i-sparkle"/></svg></span>
+          <h3>Lärm hält kurz an</h3>
+          <p>Wird es zu laut, reagiert die Welt freundlich: Die Ampel springt auf Rot, Tiere verstecken sich, die Rakete pausiert. Wird es wieder leise, geht es genau dort weiter.</p>
+          <span class="mini-note">Standardmäßig geht kein Fortschritt verloren</span>
+        </article>
+      </div>
+      <div class="promise-banner">
+        <div class="promise-copy">
+          <span class="kicker">Unser Versprechen</span>
+          <h3>Kein Konto. Keine Werbung. Keine Aufnahme.</h3>
+          <p>Klassenpegel läuft vollständig in deinem Browser. Einstellungen und Verlauf bleiben auf diesem Gerät – du kannst sie jederzeit löschen.</p>
+        </div>
+        <button class="btn btn-glass" type="button" data-open="info">Mehr zum Datenschutz <svg><use href="#i-arrow"/></svg></button>
+      </div>
+    </section>
+
+    <section class="stats shell" id="statistik">
+      <div class="section-head">
+        <div>
+          <span class="kicker">Euer Fortschritt</span>
+          <h2>Ruhige Minuten, die bleiben.</h2>
+        </div>
+        <p class="section-note">Alles wird nur lokal auf diesem Gerät gespeichert. Kein Login, keine Cloud.</p>
+      </div>
+      <div class="stats-panel panel">
+        <div class="stats-metrics">
+          <div class="stat">
+            <span class="stat-label">Stunden</span>
+            <strong id="statSessions">0</strong>
+            <small>gemeinsam gemeistert</small>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Ruhige Zeit</span>
+            <strong id="statQuiet">0<em> Min</em></strong>
+            <small>insgesamt gesammelt</small>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Ruhig-Anteil</span>
+            <strong id="statRatio">–</strong>
+            <small>im Durchschnitt</small>
+          </div>
+          <div class="stat">
+            <span class="stat-label">Längste Ruhe</span>
+            <strong id="statStreak">–</strong>
+            <small>am Stück</small>
+          </div>
+        </div>
+        <div class="stats-lower">
+          <div class="chart-card">
+            <div class="chart-head">
+              <div><strong>Letzte 7 Tage</strong><span>ruhige Minuten pro Tag</span></div>
+              <span class="chart-badge" id="chartBadge">Noch keine Daten</span>
+            </div>
+            <div class="bar-chart" id="barChart" aria-label="Ruhige Minuten der letzten sieben Tage"></div>
+          </div>
+          <div class="recent-card">
+            <div class="chart-head"><div><strong>Letzte Stunden</strong><span>deine letzten Sessions</span></div></div>
+            <ul class="recent-list" id="recentList">
+              <li class="empty">Sobald du die erste Stunde beendest, erscheint sie hier.</li>
+            </ul>
+            <button class="link-btn" type="button" id="clearHistory">Verlauf löschen</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="shell footer-inner">
+      <div class="footer-brand">
+        <a class="brand" href="#top">
+          <span class="brand-mark"><svg><use href="#i-wave"/></svg></span>
+          <span class="brand-name">Klassenpegel</span>
+        </a>
+        <p>Der freundliche Lärmmonitor für echte Klassenzimmer. Gebaut mit viel Ruhe.</p>
+        <span class="footer-made"><svg><use href="#i-shield"/></svg> Läuft komplett lokal in deinem Browser.</span>
+      </div>
+      <div class="footer-col">
+        <strong>Themes</strong>
+        <a href="#themes">Ampel</a>
+        <a href="#themes">Dschungel</a>
+        <a href="#themes">Ozean</a>
+        <a href="#themes">Weltraum</a>
+        <a href="#themes">Safari</a>
+        <a href="#themes">Fokus</a>
+      </div>
+      <div class="footer-col">
+        <strong>Hilfe</strong>
+        <button type="button" data-open="info">Datenschutz &amp; FAQ</button>
+        <button type="button" data-open="shortcuts">Tastenkürzel</button>
+        <button type="button" data-demo>Demo-Modus</button>
+        <button type="button" data-open="info">Über Klassenpegel</button>
+      </div>
+      <div class="footer-col footer-note">
+        <strong>Für Lehrkräfte</strong>
+        <p>Funktioniert auf Laptop, Smartboard und Beamer. Am besten mit Chrome, Edge oder Safari.</p>
+        <span class="footer-version">v1.0 · lokal &amp; kostenlos</span>
+      </div>
+    </div>
+    <div class="shell footer-legal">
+      <span>© <span id="year">2026</span> Klassenpegel</span>
+      <span>Keine Anmeldung · Kein Tracking · Keine Aufnahme</span>
+    </div>
+  </footer>
+
+  <!-- ================= SESSION ================= -->
+  <section class="session" id="session" hidden aria-hidden="true">
+    <canvas id="sceneCanvas" aria-hidden="true"></canvas>
+    <div class="scene-vignette" aria-hidden="true"></div>
+    <div class="loud-vignette" aria-hidden="true"></div>
+
+    <div class="session-hud" id="sessionHud">
+      <div class="hud-top">
+        <div class="hud-left">
+          <span class="hud-theme-dot" id="hudThemeDot"></span>
+          <div>
+            <strong id="hudThemeName">Ampel</strong>
+            <small id="hudGoal">9 Autos</small>
+          </div>
+        </div>
+        <div class="hud-center">
+          <div class="hud-timer" id="hudTimer">30:00</div>
+          <div class="hud-timer-label">verbleibend</div>
+        </div>
+        <div class="hud-right">
+          <div class="noise-pill" id="noisePill">
+            <div class="noise-bars" aria-hidden="true">
+              <div class="noise-track"><div class="noise-fill" id="noiseFill"></div><span class="noise-threshold" id="noiseThreshold"></span></div>
+            </div>
+            <div class="noise-read"><strong id="noiseValue">24</strong><small>Pegel</small></div>
+            <div class="noise-state"><span class="state-dot"></span><span id="noiseLabel">Ruhig</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="hud-progress">
+        <div class="progress-track">
+          <div class="progress-fill" id="progressFill"></div>
+          <div class="progress-ticks" id="progressTicks" aria-hidden="true"></div>
+        </div>
+        <div class="progress-meta">
+          <span id="progressText">0 von 9 Autos</span>
+          <span class="dot-sep"></span>
+          <span id="quietText">Noch keine ruhige Zeit</span>
+        </div>
+      </div>
+      <div class="status-chip" id="statusChip" role="status" aria-live="polite"><span class="status-dot"></span><span id="statusText">Alles ruhig – weiter so!</span></div>
+    </div>
+
+    <div class="session-controls" id="sessionControls">
+      <button class="ctrl-btn" type="button" data-act="pause" title="Pause (Leertaste)" aria-label="Pause">
+        <svg><use href="#i-pause"/></svg>
+      </button>
+      <button class="ctrl-btn" type="button" data-act="sound" title="Töne an/aus (M)" aria-label="Töne umschalten">
+        <svg><use href="#i-volume"/></svg>
+      </button>
+      <button class="ctrl-btn" type="button" data-act="fullscreen" title="Vollbild (F)" aria-label="Vollbild umschalten">
+        <svg><use href="#i-expand"/></svg>
+      </button>
+      <button class="ctrl-btn" type="button" data-act="settings" title="Einstellungen" aria-label="Einstellungen">
+        <svg><use href="#i-settings"/></svg>
+      </button>
+      <span class="ctrl-sep"></span>
+      <button class="ctrl-btn ctrl-end" type="button" data-act="end" title="Stunde beenden" aria-label="Stunde beenden">
+        <svg><use href="#i-stop"/></svg><span>Beenden</span>
+      </button>
+    </div>
+
+    <div class="demo-dock" id="demoDock" hidden>
+      <div class="demo-dock-head">
+        <span class="demo-badge">DEMO</span>
+        <strong>Lärm simulieren</strong>
+        <span class="demo-readout" id="demoReadout">leise</span>
+      </div>
+      <input type="range" id="demoRange" min="0" max="100" value="22" step="1" aria-label="Simulierter Lärmpegel" />
+      <div class="demo-scale"><span>ruhig</span><span>zu laut</span></div>
+    </div>
+
+    <div class="pause-overlay" id="pauseOverlay" hidden>
+      <button class="pause-card" type="button" data-act="pause" aria-label="Weiter">
+        <span class="pause-icon"><svg><use href="#i-play"/></svg></span>
+        <strong>Pause</strong>
+        <span>Klicken oder Leertaste drücken, um weiterzumachen.</span>
+      </button>
+    </div>
+
+    <div class="calibration" id="calibration" hidden>
+      <div class="cal-card">
+        <div class="cal-rings" id="calRings">
+          <span></span><span></span><span></span>
+          <div class="cal-mic"><svg><use href="#i-mic"/></svg></div>
+        </div>
+        <span class="kicker">Mikrofon-Check</span>
+        <h2 id="calTitle">Bitte Mikrofon erlauben</h2>
+        <p id="calText">Dein Browser fragt gleich nach dem Zugriff. Der Ton wird nur live ausgewertet und niemals gespeichert.</p>
+        <div class="cal-progress"><div id="calProgressFill"></div></div>
+        <div class="cal-count" id="calCount">3</div>
+        <div class="cal-actions">
+          <button class="btn btn-glass" type="button" data-cal="cancel">Abbrechen</button>
+          <button class="btn btn-primary" type="button" data-cal="demo">Ohne Mikrofon testen</button>
+        </div>
+        <div class="cal-mic-picker">
+          <span class="mic-setup-label"><svg><use href="#i-mic"/></svg> Mikrofon</span>
+          <select id="calMicSelect" class="mic-select" aria-label="Mikrofon für die Stunde auswählen">
+            <option value="">Automatisch (Standard)</option>
+          </select>
+        </div>
+        <p class="cal-device" id="calDevice"><svg><use href="#i-mic"/></svg> <span id="calDeviceName">Mikrofon: Automatisch</span></p>
+        <p class="cal-note"><svg><use href="#i-shield"/></svg> Keine Aufnahme · keine Übertragung · alles bleibt lokal</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= MODALS ================= -->
+  <div class="modal-layer" id="modalLayer" hidden>
+    <div class="modal-backdrop" data-modal="info" hidden>
+      <div class="modal-card info-card" role="dialog" aria-modal="true" aria-labelledby="infoTitle">
+        <button class="modal-close" type="button" data-close aria-label="Schließen"><svg><use href="#i-close"/></svg></button>
+        <div class="modal-head">
+          <span class="modal-icon"><svg><use href="#i-shield"/></svg></span>
+          <span class="kicker">Datenschutz &amp; Hilfe</span>
+          <h2 id="infoTitle">Deine Stimme bleibt bei dir.</h2>
+          <p>Klassenpegel misst Lautstärke ausschließlich live im Browser. Es gibt keine Aufnahme, keine Datei, keinen Upload und keinen Server, der mithören könnte.</p>
+        </div>
+        <div class="privacy-points">
+          <div><span><svg><use href="#i-check"/></svg></span><strong>Keine Aufnahme</strong><small>Der Audiodatenstrom wird nur in Echtzeit analysiert und sofort verworfen.</small></div>
+          <div><span><svg><use href="#i-check"/></svg></span><strong>Keine Übertragung</strong><small>Alle Berechnungen laufen auf diesem Gerät. Es werden keine Audiodaten gesendet.</small></div>
+          <div><span><svg><use href="#i-check"/></svg></span><strong>Kein Konto, kein Tracking</strong><small>Keine Cookies, keine Werbung. Einstellungen und Verlauf liegen im lokalen Speicher.</small></div>
+        </div>
+        <details class="faq" open>
+          <summary>Wie funktioniert die Lautstärkemessung?</summary>
+          <p>Der Browser liefert den Mikrofonpegel als Zahl. Klassenpegel vergleicht ihn mit der beim Start gemessenen Raumlautstärke. So passt sich die Schwelle an euren Raum an – ganz ohne Kalibrierungsgerät.</p>
+        </details>
+        <details class="faq">
+          <summary>Was passiert, wenn es zu laut wird?</summary>
+          <p>Die Szene hält kurz an und reagiert sichtbar: Die Ampel wird rot, Tiere verstecken sich, die Rakete pausiert. Sobald es wieder leiser ist, läuft alles weiter. Mit „Sanft bleiben“ geht kein Fortschritt verloren.</p>
+        </details>
+        <details class="faq">
+          <summary>Wie justiere ich die Empfindlichkeit?</summary>
+          <p>Während der Stunde findest du unter dem Zahnrad einen Live-Regler. „Sanft“ erlaubt mehr Klassenzimmer-Geräusche, „Streng“ reagiert schon auf leises Schwätzen. Du kannst auch jederzeit neu einpegeln.</p>
+        </details>
+        <details class="faq">
+          <summary>Wie wähle ich das richtige Mikrofon?</summary>
+          <p>Im Bereich „Stunde vorbereiten“ unter dem Startknopf findest du die Mikrofonauswahl. Mit dem Pfeil-Button daneben lädt der Browser die Gerätenamen (dabei fragt er einmal nach dem Zugriff). Auch mitten in der Stunde kannst du im Zahnrad-Menü wechseln – Klassenpegel misst dann den Raum neu ein.</p>
+        </details>
+        <details class="faq">
+          <summary>Kann ich Ziele und Tempo auch während der Stunde ändern?</summary>
+          <p>Ja. Im Zahnrad-Menü unter „Runde anpassen“ lassen sich Anzahl der Ziele und Zeit pro Ziel ändern. Die Gesamtdauer wird sofort neu berechnet und der Fortschritt entsprechend angepasst. Auch der Hai-Appetit ist dort live einstellbar.</p>
+        </details>
+        <details class="faq">
+          <summary>Was passiert, wenn die Szene länger dauert als die Stunde?</summary>
+          <p>Unter der Zeit-Einstellung steht immer die Gesamtdauer und ob sie in die Stunde passt. Ist sie zu lang, kannst du die Zeit pro Ziel verkürzen, die Anzahl der Ziele reduzieren oder die Unterrichtsdauer erhöhen.</p>
+        </details>
+        <details class="faq">
+          <summary>Was passiert im Ozean, wenn es zu laut wird?</summary>
+          <p>Dann taucht ein Hai auf und schnappt sich so viele Fische, wie unter „Hai-Appetit“ eingestellt sind (1–5). Ist der Fortschritt geschützt („Sanft bleiben“), tauchen die Fische nach dem Angriff wieder auf. Ist der Schutz ausgeschaltet, verschwinden sie und der Fortschritt geht entsprechend zurück.</p>
+        </details>
+        <details class="faq">
+          <summary>Wie funktionieren die Belohnungen?</summary>
+          <p>Wähle vor der Stunde eine Klassen-Belohnung aus, zum Beispiel „Arbeit wird leichter“. Am Ende wird sie auf einer Belohnungskarte enthüllt, wenn die Klasse mindestens zwei Sterne erreicht hat. Du kannst auch eine eigene Belohnung eintragen.</p>
+        </details>
+        <details class="faq">
+          <summary>Funktioniert es offline und auf dem Smartboard?</summary>
+          <p>Nach dem ersten Laden funktioniert die App auch offline. Auf Smartboards und Beamern am besten den Vollbildmodus nutzen (Taste F). Die Schrift und die Szene skalieren automatisch.</p>
+        </details>
+        <div class="modal-foot">
+          <span><svg><use href="#i-keyboard"/></svg> Tastenkürzel: Leertaste = Pause · F = Vollbild · M = Töne · Esc = schließen</span>
+          <button class="btn btn-primary" type="button" data-close>Alles klar</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" data-modal="shortcuts" hidden>
+      <div class="modal-card shortcuts-card" role="dialog" aria-modal="true" aria-labelledby="shortcutsTitle">
+        <button class="modal-close" type="button" data-close aria-label="Schließen"><svg><use href="#i-close"/></svg></button>
+        <div class="modal-head">
+          <span class="modal-icon"><svg><use href="#i-keyboard"/></svg></span>
+          <span class="kicker">Für die Tastatur</span>
+          <h2 id="shortcutsTitle">Kurzbefehle</h2>
+          <p>Alles Wichtige geht auch ohne Maus – praktisch am Pult oder Smartboard.</p>
+        </div>
+        <div class="shortcut-list">
+          <div><kbd>Leertaste</kbd><span>Pause &amp; weiter</span></div>
+          <div><kbd>F</kbd><span>Vollbild umschalten</span></div>
+          <div><kbd>M</kbd><span>Töne an/aus</span></div>
+          <div><kbd>Esc</kbd><span>Dialog schließen</span></div>
+          <div><kbd>1</kbd>–<kbd>6</kbd><span>Theme direkt wählen</span></div>
+        </div>
+        <div class="modal-foot">
+          <span>Im Vollbild verschwinden die Bedienelemente nach ein paar Sekunden von selbst.</span>
+          <button class="btn btn-primary" type="button" data-close>Verstanden</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" data-modal="summary" hidden>
+      <div class="modal-card summary-card" role="dialog" aria-modal="true" aria-labelledby="summaryTitle">
+        <button class="modal-close" type="button" data-close aria-label="Schließen"><svg><use href="#i-close"/></svg></button>
+        <div class="summary-visual">
+          <img id="summaryImage" alt="Eindruck der abgeschlossenen Szene" />
+          <div class="summary-shade"></div>
+          <div class="summary-stars" id="summaryStars" aria-label="Bewertung"></div>
+          <div class="summary-visual-text">
+            <span class="kicker" id="summaryKicker">Stunde beendet</span>
+            <h2 id="summaryTitle">Gut gemacht!</h2>
+            <p id="summarySub">Ampel · 30 Minuten</p>
+          </div>
+        </div>
+        <div class="summary-body">
+          <div class="summary-metrics">
+            <div><span>Ruhige Zeit</span><strong id="sumQuietTime">–</strong></div>
+            <div><span>Ruhig-Anteil</span><strong id="sumQuietPct">–</strong></div>
+            <div><span>Lärmmomente</span><strong id="sumEvents">–</strong></div>
+            <div><span>Längste Ruhe</span><strong id="sumStreak">–</strong></div>
+          </div>
+          <div class="reward-ticket" id="rewardTicket">
+            <span class="reward-icon"><svg><use href="#i-gift"/></svg></span>
+            <span class="reward-copy">
+              <span class="reward-eyebrow">Eure Belohnung</span>
+              <strong id="rewardTitle">Arbeit wird leichter</strong>
+              <small id="rewardDetail">Fünf Minuten weniger Hausaufgaben</small>
+            </span>
+            <span class="reward-status" id="rewardStatus">Freigeschaltet</span>
+          </div>
+          <p class="summary-message" id="summaryMessage"></p>
+          <div class="summary-actions">
+            <button class="btn btn-primary" type="button" data-summary-action="again">Nochmal starten</button>
+            <button class="btn btn-glass" type="button" data-summary-action="themes">Anderes Theme wählen</button>
+            <button class="btn btn-quiet" type="button" data-close>Fertig</button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="modal-backdrop" data-modal="confirm" hidden>
+      <div class="modal-card confirm-card" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+        <span class="modal-icon amber"><svg><use href="#i-info"/></svg></span>
+        <h2 id="confirmTitle">Stunde beenden?</h2>
+        <p id="confirmText">Der Fortschritt dieser Runde wird gespeichert und du siehst danach die Zusammenfassung.</p>
+        <div class="confirm-actions">
+          <button class="btn btn-glass" type="button" data-confirm="no">Weiter machen</button>
+          <button class="btn btn-danger" type="button" data-confirm="yes">Beenden</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= SETTINGS DRAWER ================= -->
+  <div class="drawer-layer" id="drawerLayer" hidden>
+    <div class="drawer-backdrop" data-close-drawer></div>
+    <aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <div>
+          <span class="kicker">Live anpassen</span>
+          <h2 id="drawerTitle">Einstellungen</h2>
+        </div>
+        <button class="icon-btn" type="button" data-close-drawer aria-label="Schließen"><svg><use href="#i-close"/></svg></button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label"><strong>Empfindlichkeit</strong><span id="sensReadout">Ausgewogen</span></div>
+        <div class="live-meter">
+          <div class="live-meter-track"><div class="live-meter-fill" id="liveMeterFill"></div><span class="live-meter-mark" id="liveMeterMark"></span></div>
+          <div class="live-meter-scale"><span>leise</span><span>laut</span></div>
+        </div>
+        <input class="range" type="range" id="sensRange" min="0" max="100" step="1" value="50" aria-label="Empfindlichkeit" />
+        <div class="segmented mini" id="sensPresets" role="group" aria-label="Empfindlichkeits-Preset">
+          <button type="button" data-sens="sanft">Sanft</button>
+          <button type="button" data-sens="ausgewogen" class="is-active">Ausgewogen</button>
+          <button type="button" data-sens="streng">Streng</button>
+        </div>
+        <p class="drawer-hint" id="thresholdHint">Die Schwelle liegt 12 dB über dem gemessenen Raumpegel.</p>
+        <button class="btn btn-glass btn-sm full" type="button" data-recalibrate><svg><use href="#i-reset"/></svg> Raum neu einpegeln</button>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label"><strong>Mikrofon</strong><span id="drawerMicState">Automatisch</span></div>
+        <div class="mic-row">
+          <select id="micSelectDrawer" class="mic-select" aria-label="Mikrofon auswählen">
+            <option value="">Automatisch (Standard)</option>
+          </select>
+          <button class="icon-btn mic-refresh" type="button" id="micRefreshDrawer" title="Mikrofone aktualisieren" aria-label="Mikrofone aktualisieren">
+            <svg><use href="#i-reset"/></svg>
+          </button>
+        </div>
+        <p class="drawer-hint" id="drawerMicHint">Beim Wechsel wird der Raum neu eingemessen.</p>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label"><strong>Runde anpassen</strong><span id="drawerRoundFit">Passt</span></div>
+        <div class="drawer-round-row">
+          <span>Ziele</span>
+          <strong id="drawerRoundGoalValue">9</strong>
+        </div>
+        <input class="range" type="range" id="drawerGoalRange" min="3" max="30" step="1" value="9" aria-label="Anzahl der Ziele in dieser Runde" />
+        <div class="drawer-round-row">
+          <span>Zeit pro Ziel</span>
+          <strong id="drawerRoundIntervalValue">2:36 Min</strong>
+        </div>
+        <input class="range" type="range" id="drawerIntervalRange" min="10" max="900" step="1" value="156" aria-label="Zeit zwischen zwei Zielen" />
+        <div class="drawer-round-total">
+          <span>Gesamt <strong id="drawerRoundTotal">23:24 Min</strong></span>
+          <button class="mini-btn" id="drawerIntervalAuto" type="button">Auto</button>
+        </div>
+        <div class="drawer-shark-controls" id="drawerSharkControls" hidden>
+          <div class="drawer-round-row">
+            <span>Hai-Appetit</span>
+            <strong id="drawerSharkValue">1 Fisch</strong>
+          </div>
+          <input class="range" type="range" id="drawerSharkRange" min="1" max="5" step="1" value="1" aria-label="Fische pro Hai-Angriff" />
+        </div>
+        <p class="drawer-hint" id="drawerRoundHint">Änderungen gelten sofort für diese Runde. Die Stunde pausiert dabei.</p>
+      </div>
+
+      <div class="drawer-section">
+        <div class="drawer-label"><strong>Feedback</strong></div>
+        <label class="switch-row">
+          <input type="checkbox" id="soundToggle" checked />
+          <span class="switch" aria-hidden="true"></span>
+          <span class="switch-text"><strong>Sanfte Töne</strong><small>Ein kurzer Klang bei jedem neuen Ziel.</small></span>
+        </label>
+        <label class="switch-row">
+          <input type="checkbox" id="protectToggleDrawer" checked />
+          <span class="switch" aria-hidden="true"></span>
+          <span class="switch-text"><strong>Fortschritt schützen</strong><small>Bei Lärm wird pausiert, nicht zurückgesetzt.</small></span>
+        </label>
+        <label class="switch-row">
+          <input type="checkbox" id="reduceMotionToggle" />
+          <span class="switch" aria-hidden="true"></span>
+          <span class="switch-text"><strong>Ruhigere Animationen</strong><small>Weniger Partikel und Bewegung.</small></span>
+        </label>
+      </div>
+
+      <div class="drawer-section drawer-meta">
+        <div class="drawer-label"><strong>Diese Stunde</strong></div>
+        <div class="meta-row"><span>Theme</span><strong id="drawerTheme">Ampel</strong></div>
+        <div class="meta-row"><span>Ziel</span><strong id="drawerGoal">9 Autos</strong></div>
+        <div class="meta-row"><span>Dauer</span><strong id="drawerDuration">30 Minuten</strong></div>
+        <div class="meta-row"><span>Belohnung</span><strong id="drawerReward">Arbeit wird leichter</strong></div>
+        <div class="meta-row"><span>Modus</span><strong id="drawerMode">Mikrofon</strong></div>
+        <button class="btn btn-danger-ghost btn-sm full" type="button" data-act="end">Stunde beenden</button>
+      </div>
+
+      <p class="drawer-note"><svg><use href="#i-shield"/></svg> Der Ton bleibt immer auf diesem Gerät.</p>
+    </aside>
+  </div>
+
+  <canvas class="fx-canvas" id="fxCanvas" hidden aria-hidden="true"></canvas>
+  <div class="toast-stack" id="toastStack" aria-live="polite"></div>
+
+  <noscript>
+    <div class="noscript">Klassenpegel braucht JavaScript, um den Mikrofonpegel auszuwerten. Bitte aktiviere JavaScript in deinem Browser.</div>
+  </noscript>
+
+  <script src="js/core.js" defer></script>
+  <script src="js/scenes/base.js" defer></script>
+  <script src="js/scenes/traffic.js" defer></script>
+  <script src="js/scenes/jungle.js" defer></script>
+  <script src="js/scenes/ocean.js" defer></script>
+  <script src="js/scenes/space.js" defer></script>
+  <script src="js/scenes/safari.js" defer></script>
+  <script src="js/scenes/focus.js" defer></script>
+  <script src="js/audio.js" defer></script>
+  <script src="js/store.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>

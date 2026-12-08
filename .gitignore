@@ -1,0 +1,7 @@
+# Deployment-Artefakt – nicht ins GitHub-Repo
+Klassenpegel-upload.zip
+
+# Lokale/OS-Dateien
+.DS_Store
+Thumbs.db
+desktop.ini

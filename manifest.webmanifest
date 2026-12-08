@@ -1,0 +1,35 @@
+{
+  "name": "Klassenpegel – Ruhe, die man sieht",
+  "short_name": "Klassenpegel",
+  "description": "Der freundliche Lärmmonitor fürs Klassenzimmer: Bleibt die Klasse leise, erwacht eine animierte Szene zum Leben. Ohne Aufnahme, ohne Anmeldung, ohne Abo.",
+  "lang": "de",
+  "dir": "ltr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "display_override": ["fullscreen", "standalone", "minimal-ui"],
+  "orientation": "any",
+  "background_color": "#070b18",
+  "theme_color": "#070b18",
+  "categories": ["education", "productivity"],
+  "icons": [
+    {
+      "src": "assets/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
