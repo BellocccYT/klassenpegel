@@ -6,6 +6,15 @@ Bleibt die Klasse leise, wächst eine animierte Szene: Autos parken ein, Tiere k
 
 > Inspiriert von der Idee hinter classroomnoisemonitor.com, aber mit eigenen Szenen, mehr Einstellungen, Belohnungssystem und Hai.
 
+## Live-Deployment
+
+- **Ziel-URL:** https://klassenpegel.funkkunst.de
+- **GitHub-Repo:** https://github.com/BellocccYT/klassenpegel
+- **Hosting:** GitHub Pages (Build erfolgreich, Custom Domain gesetzt)
+- **Noch nötig:** CNAME bei Strato: `klassenpegel` → `bellocccyt.github.io`
+
+Details und Alternativen stehen in **`DEPLOY.md`**.
+
 ## Schnellstart
 
 **Windows**

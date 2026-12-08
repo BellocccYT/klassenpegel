@@ -1,5 +1,13 @@
 # Klassenpegel auf eine Subdomain hochladen
 
+> **Aktueller Stand:** Die Seite ist im GitHub-Repo [`BellocccYT/klassenpegel`](https://github.com/BellocccYT/klassenpegel) veröffentlicht und GitHub Pages ist mit der Custom Domain **`klassenpegel.funkkunst.de`** eingerichtet. Der Build war erfolgreich. Es fehlt nur noch der DNS-CNAME bei Strato:
+>
+> | Typ | Host/Name | Ziel/Wert | TTL |
+> | --- | --- | --- | --- |
+> | CNAME | `klassenpegel` | `bellocccyt.github.io` | 300 |
+>
+> Danach übernimmt GitHub Pages die HTTPS-Einrichtung automatisch. Anschließend unter **Settings → Pages → Enforce HTTPS** aktivieren.
+
 Die App ist eine **reine statische Website**. Es gibt keinen Server-Code, keine Datenbank und keine Build-Schritte. Du brauchst nur Webspace mit HTTPS und die Dateien aus diesem Projekt.
 
 ## Voraussetzungen
