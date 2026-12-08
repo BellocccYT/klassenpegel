@@ -8,10 +8,11 @@ Bleibt die Klasse leise, wächst eine animierte Szene: Autos parken ein, Tiere k
 
 ## Live-Deployment
 
-- **Ziel-URL:** https://klassenpegel.funkkunst.de
+- **Live-URL:** https://klassenpegel.funkkunst.de
 - **GitHub-Repo:** https://github.com/BellocccYT/klassenpegel
-- **Hosting:** GitHub Pages (Build erfolgreich, Custom Domain gesetzt)
-- **Noch nötig:** CNAME bei Strato: `klassenpegel` → `bellocccyt.github.io`
+- **Hosting:** GitHub Pages mit Custom Domain, HTTPS aktiv und erzwungen
+- **DNS:** Strato-CNAME `klassenpegel` → `bellocccyt.github.io`
+- **Updates:** Push auf `main`; GitHub Pages baut automatisch. Bei geänderten Assets die Cache-Version in `sw.js` erhöhen.
 
 Details und Alternativen stehen in **`DEPLOY.md`**.
 
